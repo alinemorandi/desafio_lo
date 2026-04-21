@@ -1,0 +1,17 @@
+services:
+  pipeline:
+    build: .
+    volumes:
+      - .:/app
+    command: python app/main.py
+
+  db-browser:
+    image: coleifer/sqlite-web
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - SQLITE_DATABASE=desafio_dados.db
+    depends_on:
+      - pipeline
