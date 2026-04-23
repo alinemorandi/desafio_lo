@@ -1,6 +1,6 @@
-from app.bronze import download_raw_file, run_bronze_layer
-from app.gold import run_gold_layer
-from app.silver import run_silver_layer
+from bronze import download_raw_file, run_bronze_layer
+from gold import run_gold_layer
+from silver import run_silver_layer
 
 
 def orchestrate_pipeline():
@@ -33,3 +33,6 @@ def orchestrate_pipeline():
     except Exception as e:
         print(f"!!! Orchestration failure: {str(e)}")
         # Here it is possible to integrate an alert (Slack/Email) into a real-world scenario.
+
+if __name__ == "__main__":
+    orchestrate_pipeline()
